@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING
+  ACCEPTED
+  PREPARING
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+model Customer {
+  id             String   @id @default(cuid())
+  telegramId     BigInt   @unique
+  username       String?
+  fullName       String
+  phone          String
+  address        String?
+  registeredAt   DateTime @default(now())
+  orders         Order[]
+
+  @@index([phone])
+}
+
+model Meal {
+  id                 String      @id @default(cuid())
+  name               String
+  description        String
+  priceCents         Int
+  category           String
+  isAvailable        Boolean     @default(true)
+  preparationMinutes Int
+  photoFileId        String?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+  orderItems         OrderItem[]
+
+  @@index([category])
+  @@index([isAvailable])
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  customerId  String
+  customer    Customer    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  status      OrderStatus @default(PENDING)
+  pickupTime  DateTime
+  note        String?
+  totalCents  Int
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  items       OrderItem[]
+
+  @@index([status])
+  @@index([pickupTime])
+}
+
+model OrderItem {
+  id             String @id @default(cuid())
+  orderId        String
+  order          Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  mealId         String
+  meal           Meal   @relation(fields: [mealId], references: [id], onDelete: Restrict)
+  quantity       Int
+  unitPriceCents Int
+
+  @@index([orderId])
+  @@index([mealId])
+}
+
+model AdminUser {
+  id         String   @id @default(cuid())
+  telegramId BigInt   @unique
+  username   String?
+  createdAt  DateTime @default(now())
+}

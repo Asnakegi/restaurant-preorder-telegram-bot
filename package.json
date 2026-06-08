@@ -1,0 +1,46 @@
+{
+  "name": "restaurant-preorder-telegram-bot",
+  "version": "0.1.0",
+  "description": "Open-source Telegram restaurant pre-order bot built with Node.js, TypeScript, Telegraf, PostgreSQL, and Prisma.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "dist/src/bot/index.js",
+  "scripts": {
+    "dev": "tsx watch src/bot/index.ts",
+    "build": "tsc",
+    "start": "node dist/src/bot/index.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "db:seed": "tsx prisma/seed.ts"
+  },
+  "keywords": [
+    "telegram",
+    "restaurant",
+    "preorder",
+    "telegraf",
+    "prisma",
+    "postgresql"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "dotenv": "^16.4.7",
+    "telegraf": "^4.16.3",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.2",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "prisma": "^5.22.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.1"
+  }
+}

@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Emu Restaurant Telegram Bot Preview</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1d2433;
+        --muted: #667085;
+        --line: #d9e2ec;
+        --panel: #ffffff;
+        --page: #f4f7f8;
+        --green: #20745a;
+        --teal: #0f8a9d;
+        --gold: #b7791f;
+        --red: #b42318;
+        --dark: #172033;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          linear-gradient(90deg, rgba(15, 138, 157, 0.08), transparent 34%),
+          linear-gradient(180deg, #fff, var(--page));
+      }
+
+      .shell {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .mark {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        background: var(--dark);
+        color: white;
+        font-weight: 800;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(26px, 4vw, 44px);
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      .subtitle {
+        margin: 8px 0 0;
+        color: var(--muted);
+        max-width: 760px;
+        line-height: 1.6;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: white;
+        color: var(--green);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .live-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0 0 18px;
+        padding: 12px 14px;
+        border: 1px solid #a8d5dc;
+        border-radius: 8px;
+        background: #ecfbfd;
+        color: var(--dark);
+        font-weight: 800;
+      }
+
+      .live-banner span {
+        color: var(--teal);
+      }
+
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 390px 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .phone {
+        border: 1px solid #c8d4df;
+        border-radius: 32px;
+        padding: 14px;
+        background: #111827;
+        box-shadow: 0 24px 70px rgba(23, 32, 51, 0.22);
+      }
+
+      .screen {
+        min-height: 720px;
+        border-radius: 24px;
+        overflow: hidden;
+        background: #e8f3f4;
+      }
+
+      .chat-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+        background: var(--teal);
+        color: white;
+      }
+
+      .avatar {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        font-weight: 800;
+      }
+
+      .chat-title {
+        font-weight: 800;
+      }
+
+      .chat-subtitle {
+        font-size: 13px;
+        opacity: 0.82;
+      }
+
+      .messages {
+        padding: 18px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .bubble {
+        width: fit-content;
+        max-width: 92%;
+        padding: 12px 13px;
+        border-radius: 8px;
+        background: white;
+        line-height: 1.45;
+        box-shadow: 0 1px 2px rgba(23, 32, 51, 0.08);
+      }
+
+      .bubble.user {
+        align-self: flex-end;
+        background: #d9f7c5;
+      }
+
+      .quick {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .quick button,
+      .order-button,
+      .action {
+        min-height: 42px;
+        border: 1px solid #b8dce2;
+        border-radius: 8px;
+        background: white;
+        color: var(--teal);
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 8px 10px;
+        cursor: pointer;
+      }
+
+      .quick button:hover,
+      .quick button.active,
+      .order-button:hover,
+      .action:hover,
+      .action.active {
+        border-color: var(--teal);
+        background: #ecfbfd;
+      }
+
+      .meal-card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+        overflow: hidden;
+      }
+
+      .meal-image {
+        height: 112px;
+        background:
+          radial-gradient(circle at 34% 42%, #f7d488 0 13%, transparent 14%),
+          radial-gradient(circle at 54% 36%, #6f3f24 0 10%, transparent 11%),
+          radial-gradient(circle at 64% 56%, #27845f 0 9%, transparent 10%),
+          linear-gradient(135deg, #fff4d7, #e4f3ee);
+      }
+
+      .meal-body {
+        padding: 12px;
+      }
+
+      .meal-body h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+      }
+
+      .price {
+        color: var(--green);
+        font-weight: 800;
+      }
+
+      .panel-stack {
+        display: grid;
+        gap: 18px;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+      }
+
+      h2 {
+        margin: 0 0 14px;
+        font-size: 22px;
+        letter-spacing: 0;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .action {
+        border-color: var(--line);
+        background: #fbfcfd;
+        color: var(--ink);
+      }
+
+      .project-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 14px 0;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        padding: 5px 9px;
+        border-radius: 999px;
+        background: #eef4f6;
+        color: var(--dark);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .project-list {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 11px 8px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 5px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        background: #fff7e6;
+        color: var(--gold);
+      }
+
+      .badge.ready {
+        background: #e8f8ef;
+        color: var(--green);
+      }
+
+      .badge.cancel {
+        background: #fee4e2;
+        color: var(--red);
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      .step {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        background: #fbfcfd;
+      }
+
+      .step strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.45;
+        font-size: 14px;
+      }
+
+      @media (max-width: 900px) {
+        header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .grid,
+        .steps {
+          grid-template-columns: 1fr;
+        }
+
+        .phone {
+          width: min(390px, 100%);
+          margin: 0 auto;
+        }
+
+        .screen {
+          min-height: 640px;
+        }
+
+        .live-banner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div class="brand">
+          <div class="mark">ER</div>
+          <div>
+            <h1>Emu Restaurant Telegram Bot</h1>
+            <p class="subtitle">
+              A working MVP concept for Emu Restaurant: customers register, view meals, pre-order
+              pickup food, and admins manage orders from Telegram.
+            </p>
+          </div>
+        </div>
+        <div class="status"><span class="dot"></span> MVP active</div>
+      </header>
+
+      <div class="live-banner">
+        <div>Live browser demo</div>
+        <div>Now showing: <span id="currentViewLabel">Customer Menu</span></div>
+      </div>
+
+      <section class="grid">
+        <div class="phone">
+          <div class="screen">
+            <div class="chat-top">
+              <div class="avatar">E</div>
+              <div>
+                <div class="chat-title">Emu Restaurant Bot</div>
+                <div class="chat-subtitle">Telegram pre-order assistant</div>
+              </div>
+            </div>
+            <div class="messages" id="chatPreview"></div>
+          </div>
+        </div>
+
+        <div class="panel-stack">
+          <section class="panel">
+            <h2>Customer Flow</h2>
+            <div class="steps">
+              <div class="step">
+                <strong>Register</strong>
+                <p>Collect full name, phone number, and optional address.</p>
+              </div>
+              <div class="step">
+                <strong>Browse</strong>
+                <p>Show only meals marked available by Emu Restaurant.</p>
+              </div>
+              <div class="step">
+                <strong>Pre-order</strong>
+                <p>Choose meal, quantity, pickup time, and note.</p>
+              </div>
+              <div class="step">
+                <strong>Pickup</strong>
+                <p>Customer pays at restaurant or cash on pickup.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Active Project Buttons</h2>
+            <div class="actions">
+              <button class="action active" data-view="admin">/admin</button>
+              <button class="action" data-view="addmeal">Add meal</button>
+              <button class="action" data-view="editmeal">Edit meal</button>
+              <button class="action" data-view="disable">Disable meal</button>
+              <button class="action" data-view="pending">View pending orders</button>
+              <button class="action" data-view="status">Update status</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2 id="projectTitle">Project View: Emu Restaurant Bot</h2>
+            <p id="projectSummary" class="subtitle">
+              Click customer or admin buttons to preview each part of the project.
+            </p>
+            <div class="project-meta" id="projectMeta"></div>
+            <ul class="project-list" id="projectList"></ul>
+          </section>
+
+          <section class="panel">
+            <h2>Pending Orders</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Pickup</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Abebe Kebede<br />+251900000000</td>
+                  <td>Emu Special Burger x 2<br />Total 17.00</td>
+                  <td>6:30 PM</td>
+                  <td><span class="badge">PENDING</span></td>
+                </tr>
+                <tr>
+                  <td>Mimi Tesfaye<br />+251911111111</td>
+                  <td>Emu Chicken Wrap x 1<br />Total 7.00</td>
+                  <td>7:00 PM</td>
+                  <td><span class="badge ready">READY</span></td>
+                </tr>
+                <tr>
+                  <td>Dawit Alemu<br />+251922222222</td>
+                  <td>Emu Vegetable Pasta x 3<br />Total 27.00</td>
+                  <td>7:45 PM</td>
+                  <td><span class="badge cancel">CANCELLED</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const data = {
+        menu: {
+          label: "Customer Menu",
+          title: "Project View: Customer Menu",
+          summary: "Customers can see available Emu Restaurant meals and start an order from Telegram.",
+          tags: ["Customer", "Meals", "Availability"],
+          list: [
+            "Shows only meals where isAvailable is true.",
+            "Displays name, description, price, category, and preparation time.",
+            "Meal photos are supported through Telegram photo file IDs.",
+          ],
+          chat: `
+            <div class="bubble user">View Menu</div>
+            <div class="meal-card">
+              <div class="meal-image"></div>
+              <div class="meal-body">
+                <h3>Emu Special Burger</h3>
+                <p>Beef patty, cheese, lettuce, tomato, and Emu house sauce.</p>
+                <p><span class="price">8.50</span> - 15 minutes</p>
+                <button class="order-button" data-view="order">Order this</button>
+              </div>
+            </div>
+            <div class="meal-card">
+              <div class="meal-image"></div>
+              <div class="meal-body">
+                <h3>Emu Chicken Wrap</h3>
+                <p>Grilled chicken, fresh vegetables, and garlic sauce.</p>
+                <p><span class="price">7.00</span> - 12 minutes</p>
+                <button class="order-button" data-view="order">Order this</button>
+              </div>
+            </div>
+          `,
+        },
+        order: {
+          label: "Place Order",
+          title: "Project View: Place Order",
+          summary: "The bot guides the customer through meal, quantity, pickup time, note, and confirmation.",
+          tags: ["Ordering", "Pickup time", "Cash on pickup"],
+          list: [
+            "Validates quantity and future pickup time.",
+            "Calculates total price from meal price and quantity.",
+            "Creates an order with PENDING status and notifies admins.",
+          ],
+          chat: `
+            <div class="bubble user">Place Order</div>
+            <div class="bubble">Choose a meal to pre-order.</div>
+            <div class="bubble user">Emu Special Burger</div>
+            <div class="bubble">Enter quantity.</div>
+            <div class="bubble user">2</div>
+            <div class="bubble">Enter pickup time, for example in 30 minutes.</div>
+            <div class="bubble user">in 45 minutes</div>
+            <div class="bubble">
+              Order summary<br />
+              Meal: Emu Special Burger<br />
+              Quantity: 2<br />
+              Total: 17.00<br />
+              Pickup: Today, 6:30 PM<br />
+              Status: PENDING
+            </div>
+          `,
+        },
+        orders: {
+          label: "My Orders",
+          title: "Project View: My Orders",
+          summary: "Customers can view their recent orders and follow status changes.",
+          tags: ["History", "Status", "Notifications"],
+          list: [
+            "Shows recent customer orders from PostgreSQL.",
+            "Displays items, total, pickup time, and current status.",
+            "Customer receives Telegram messages when admins update status.",
+          ],
+          chat: `
+            <div class="bubble user">My Orders</div>
+            <div class="bubble">
+              Order #A19F2C<br />
+              - Emu Special Burger x 2 = 17.00<br />
+              Total: 17.00<br />
+              Pickup: Today, 6:30 PM<br />
+              Status: ACCEPTED
+            </div>
+            <div class="bubble">Your order #A19F2C is now READY.</div>
+          `,
+        },
+        contact: {
+          label: "Contact Restaurant",
+          title: "Project View: Contact Restaurant",
+          summary: "The bot can show restaurant contact information from environment variables.",
+          tags: ["dotenv", "Restaurant phone", "Support"],
+          list: [
+            "Uses RESTAURANT_NAME and RESTAURANT_PHONE from .env.",
+            "Keeps customer support details easy to change.",
+            "Can be extended later with address, opening hours, or delivery zones.",
+          ],
+          chat: `
+            <div class="bubble user">Contact Restaurant</div>
+            <div class="bubble">
+              Emu Restaurant<br />
+              Phone: +251900000000<br />
+              Payment: cash on pickup.
+            </div>
+          `,
+        },
+        admin: {
+          label: "Admin Menu",
+          title: "Project View: Admin Menu",
+          summary: "Only Telegram IDs listed in ADMIN_TELEGRAM_IDS can access admin features.",
+          tags: ["Admin", "Security", "Telegram IDs"],
+          list: [
+            "Admin access is checked before every admin command and callback.",
+            "Admins can manage meals and view pending orders.",
+            "The project includes /admin, /orders, /addmeal, /meals, and /editmeal.",
+          ],
+          chat: `
+            <div class="bubble user">/admin</div>
+            <div class="bubble">
+              Admin menu
+              <div class="quick">
+                <button data-view="addmeal">Add meal</button>
+                <button data-view="pending">Pending orders</button>
+                <button data-view="disable">Manage meals</button>
+                <button data-view="status">Update status</button>
+              </div>
+            </div>
+          `,
+        },
+        addmeal: {
+          label: "Add Meal",
+          title: "Project View: Add Meal",
+          summary: "Admins can create meals through a guided Telegram conversation.",
+          tags: ["Meal service", "Validation", "Photo support"],
+          list: [
+            "Collects name, description, price, category, preparation time, and optional photo.",
+            "Stores prices as cents for stable calculations.",
+            "New meals become visible to customers when available.",
+          ],
+          chat: `
+            <div class="bubble user">/addmeal</div>
+            <div class="bubble">Enter meal name.</div>
+            <div class="bubble user">Emu Tibs Special</div>
+            <div class="bubble">Enter price, for example 8.50.</div>
+            <div class="bubble user">12.00</div>
+            <div class="bubble">Meal added: Emu Tibs Special</div>
+          `,
+        },
+        editmeal: {
+          label: "Edit Meal",
+          title: "Project View: Edit Meal",
+          summary: "Admins can update meal fields without touching the database manually.",
+          tags: ["Edit meal", "Prisma", "Admin command"],
+          list: [
+            "Supports name, description, price, category, prep time, and availability.",
+            "Uses Prisma updates through the meal service.",
+            "Keeps the command simple for an MVP.",
+          ],
+          chat: `
+            <div class="bubble user">/editmeal meal123 price 9.50</div>
+            <div class="bubble">
+              Meal updated:<br />
+              Emu Special Burger<br />
+              Price: 9.50<br />
+              Available: yes
+            </div>
+          `,
+        },
+        disable: {
+          label: "Disable Meal",
+          title: "Project View: Disable Meal",
+          summary: "Admins can hide sold-out meals from customers without deleting them.",
+          tags: ["Availability", "Sold out", "Menu control"],
+          list: [
+            "Disabled meals stay in the database.",
+            "Customers only see available meals.",
+            "Admins can re-enable meals later from /meals.",
+          ],
+          chat: `
+            <div class="bubble user">/meals</div>
+            <div class="bubble">
+              Emu Chicken Wrap<br />
+              Available: yes<br />
+              ID: meal456
+            </div>
+            <div class="bubble user">Disable</div>
+            <div class="bubble">Emu Chicken Wrap is now disabled.</div>
+          `,
+        },
+        pending: {
+          label: "Pending Orders",
+          title: "Project View: Pending Orders",
+          summary: "Admins can review new orders and respond quickly from Telegram.",
+          tags: ["Orders", "Queue", "Admin notification"],
+          list: [
+            "New customer orders notify all configured admins.",
+            "Pending orders show customer phone, items, total, and pickup time.",
+            "Inline buttons let admins accept, prepare, ready, complete, or cancel.",
+          ],
+          chat: `
+            <div class="bubble">
+              New order from Abebe Kebede<br />
+              Phone: +251900000000<br /><br />
+              Emu Special Burger x 2<br />
+              Total: 17.00<br />
+              Status: PENDING
+            </div>
+          `,
+        },
+        status: {
+          label: "Update Status",
+          title: "Project View: Update Status",
+          summary: "Admin status changes notify the customer automatically.",
+          tags: ["Accepted", "Preparing", "Ready", "Completed"],
+          list: [
+            "Statuses: PENDING, ACCEPTED, PREPARING, READY, COMPLETED, CANCELLED.",
+            "The updated status is saved in PostgreSQL.",
+            "Customers receive a Telegram notification after each change.",
+          ],
+          chat: `
+            <div class="bubble user">Mark as ready</div>
+            <div class="bubble">Order #A19F2C is now READY.</div>
+            <div class="bubble">Customer notification sent.</div>
+          `,
+        },
+      };
+
+      const startChat = `
+        <div class="bubble user">/start</div>
+        <div class="bubble">Welcome to Emu Restaurant! Please enter your full name.</div>
+        <div class="bubble user">Abebe Kebede</div>
+        <div class="bubble">Great. Please enter your phone number.</div>
+        <div class="bubble user">+251900000000</div>
+        <div class="bubble">Registration complete. Welcome, Abebe Kebede!</div>
+        <div class="bubble">
+          Main menu
+          <div class="quick">
+            <button class="active" data-view="menu">View Menu</button>
+            <button data-view="order">Place Order</button>
+            <button data-view="orders">My Orders</button>
+            <button data-view="contact">Contact Restaurant</button>
+          </div>
+        </div>
+      `;
+
+      function render(view) {
+        const selected = data[view] || data.menu;
+        document.getElementById("chatPreview").innerHTML = startChat + selected.chat;
+        document.getElementById("projectTitle").textContent = selected.title;
+        document.getElementById("projectSummary").textContent = selected.summary;
+        document.getElementById("currentViewLabel").textContent = selected.label;
+        document.getElementById("projectMeta").innerHTML = selected.tags
+          .map((tag) => `<span class="chip">${tag}</span>`)
+          .join("");
+        document.getElementById("projectList").innerHTML = selected.list
+          .map((item) => `<li>${item}</li>`)
+          .join("");
+
+        document.querySelectorAll("[data-view]").forEach((button) => {
+          button.classList.toggle("active", button.dataset.view === view);
+        });
+
+        if (location.hash !== `#${view}`) {
+          history.replaceState(null, "", `#${view}`);
+        }
+      }
+
+      document.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-view]");
+        if (!button) return;
+        render(button.dataset.view);
+      });
+
+      render(location.hash ? location.hash.slice(1) : "menu");
+    </script>
+  </body>
+</html>
